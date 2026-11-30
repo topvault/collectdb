@@ -42,6 +42,10 @@ export const SubjectSchema = z
     .object({
         // The subject's name in English, the language every region's item names are written in.
         name: z.string().min(1),
+        // Other names a source gives the subject, such as a form ("Golden Frieza" for Frieza) or a
+        // spelling ("Android14"). Tools that fill subjects read them as this subject. They are not
+        // shown. A name or alias belongs to one subject only.
+        aliases: z.array(z.string().min(1)).min(1).optional(),
         // Facts about the subject that only its collectible type has, the way an item's `details`
         // are, such as a Pokémon's `number`. Each type decides its own fields.
         details: z.record(z.string(), z.unknown()).optional(),
