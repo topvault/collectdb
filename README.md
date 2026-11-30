@@ -66,6 +66,7 @@ The repository is organized around collectible type and a second directory level
 data/
   pokemon-card/
     _type.yaml
+    _subjects.yaml
     english/
       _region.yaml
       base/
@@ -253,6 +254,39 @@ editions:
 Search matches a term the way it matches the name of what it sits on, so a group's terms find every item in the group.
 Search does not read descriptions, so a word that should find an item belongs in `terms` rather than in its description.
 Each term is one entry, and repeats or empty strings fail validation.
+
+### Subjects
+
+An item's `subjects` are the creatures, people, characters or things it depicts, such as the Pokémon on a card or the player on a sports card.
+A collectible type declares its subjects in `_subjects.yaml` beside its `_type.yaml`, each under a key that never changes when a name does:
+
+```yaml
+charizard:
+  name: Charizard
+  details:
+    number: 6
+```
+
+`name` is the subject's name in English, the language every region's item names are written in.
+`details` is optional and open-ended, like an item's `details`: each collectible type decides its own fields, such as a Pokémon's `number`.
+
+An item lists the keys of the subjects it depicts. A bare key is a featured subject, and `role: cameo` marks one that appears without being the focus:
+
+```yaml
+items:
+  ditto-pikachu:
+    name: Ditto (Pikachu)
+    subjects:
+      - ditto
+      - { key: pikachu, role: cameo }
+```
+
+A variant inherits its item's subjects unless it lists its own.
+Subjects are optional, since many items, such as Trainer cards and sealed products, depict no subject.
+Validation fails when an item lists a key its type does not declare, or the same subject twice.
+
+The Pokémon subjects are every species, keyed by PokeAPI's species slug (`mr-mime`, `nidoran-f`), with the National Pokédex number in `details.number`.
+TopVault's toolbox keeps the list current and fills subjects from card names, and it never changes an item that already lists subjects, so subjects written by hand stay as they are.
 
 ### Rarities and Finishes
 

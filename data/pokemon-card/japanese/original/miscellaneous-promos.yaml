@@ -20,6 +20,8 @@ items:
     name: Pikachu
     details:
       category: Pokemon
+    subjects:
+      - pikachu
     index: '001'
     variants:
       glossy:
@@ -49,6 +51,8 @@ items:
     name: Jigglypuff
     details:
       category: Pokemon
+    subjects:
+      - jigglypuff
     index: '002'
     variants:
       glossy:
@@ -74,6 +78,8 @@ items:
     name: Mew
     details:
       category: Pokemon
+    subjects:
+      - mew
     index: '003'
     variants:
       glossy:
@@ -99,6 +105,8 @@ items:
     name: Slowpoke
     details:
       category: Pokemon
+    subjects:
+      - slowpoke
     index: '004'
     editions:
       unlimited: d4993162-abd5-4af0-ba03-071b9e265179
@@ -111,6 +119,8 @@ items:
     name: Mewtwo
     details:
       category: Pokemon
+    subjects:
+      - mewtwo
     index: '005'
     editions:
       unlimited: 117f122c-77ad-4a68-a560-c000c0d80f14
@@ -128,6 +138,8 @@ items:
     name: Mewtwo
     details:
       category: Pokemon
+    subjects:
+      - mewtwo
     index: '006'
     editions:
       unlimited: 67a082cf-7e98-47d7-be75-fa49443b5145
@@ -163,6 +175,8 @@ items:
     name: Electabuzz
     details:
       category: Pokemon
+    subjects:
+      - electabuzz
     index: '008'
     editions:
       unlimited: 299fc1bd-92ee-4ad8-9b96-85cd1ec931ae
@@ -218,6 +232,10 @@ items:
       finish: Holo
   pikachu-jigglypuff-and-clefairy:
     name: Pikachu, Jigglypuff, and Clefairy
+    subjects:
+      - pikachu
+      - jigglypuff
+      - clefairy
     index: '012'
     editions:
       unlimited: ff187578-625a-4b94-8f1a-fb858e0eaf4f
@@ -231,6 +249,8 @@ items:
     name: Surfing Pikachu
     details:
       category: Pokemon
+    subjects:
+      - pikachu
     index: '013'
     editions:
       unlimited: b7d163cd-6dbf-4c1b-831f-0efbb2d8d446
@@ -245,6 +265,8 @@ items:
     name: Surfing Pikachu
     details:
       category: Pokemon
+    subjects:
+      - pikachu
     index: '014'
     editions:
       unlimited: 1fe77406-7478-4d54-b502-ef20fc9edab9
@@ -293,6 +315,8 @@ items:
     details:
       rarity: Rare
       category: Pokemon
+    subjects:
+      - articuno
     editions:
       unlimited: a40b68dd-cc25-48eb-bd02-6f0c6825e7fd
     variant:
@@ -302,6 +326,10 @@ items:
     remark: promo-generic
   articuno-moltres-and-zapdos:
     name: Articuno, Moltres, and Zapdos
+    subjects:
+      - articuno
+      - moltres
+      - zapdos
     index: '017'
     editions:
       unlimited: 59ac851c-35de-4601-8695-0619bb2729b3
@@ -315,6 +343,8 @@ items:
     name: Arcanine
     details:
       category: Pokemon
+    subjects:
+      - arcanine
     index: '018'
     editions:
       unlimited: f132667c-ab75-47d6-917f-18aff88912cd
@@ -327,6 +357,8 @@ items:
     name: Pikachu
     details:
       category: Pokemon
+    subjects:
+      - pikachu
     index: '019'
     editions:
       unlimited: ba797a8d-2941-470e-9f34-fb50302b4d9e
@@ -339,6 +371,8 @@ items:
     name: Flying Pikachu
     details:
       category: Pokemon
+    subjects:
+      - pikachu
     index: '020'
     editions:
       unlimited: 4074251e-5135-462e-a174-117229b5d64d
@@ -402,6 +436,8 @@ items:
     name: Dark Persian
     details:
       category: Pokemon
+    subjects:
+      - persian
     index: '024'
     editions:
       unlimited: 8e6ef343-26bf-4678-8310-d8364d0c7665
@@ -415,6 +451,8 @@ items:
     name: Pikachu
     details:
       category: Pokemon
+    subjects:
+      - pikachu
     index: '025'
     variants:
       non-holo:
@@ -430,6 +468,8 @@ items:
     name: Mew
     details:
       category: Pokemon
+    subjects:
+      - mew
     index: '026'
     editions:
       unlimited: 23581005-d917-452c-9989-997d392cd8c2
@@ -442,6 +482,8 @@ items:
     name: Mewtwo
     details:
       category: Pokemon
+    subjects:
+      - mewtwo
     index: '027'
     editions:
       unlimited: e7ed5e63-6ca3-43f7-a621-ea2b52e475a8
@@ -466,6 +508,8 @@ items:
     details:
       finish: Holo
       category: Pokemon
+    subjects:
+      - porygon
   hungry-snorlax:
     name: Hungry Snorlax
     index: '029'
@@ -482,10 +526,14 @@ items:
     remark: promo-generic
     details:
       finish: Holo
+    subjects:
+      - snorlax
   meowth:
     name: Meowth
     details:
       category: Pokemon
+    subjects:
+      - meowth
     index: '030'
     editions:
       unlimited: ba37107d-9b20-4a75-ab2d-5acd101b5eff
@@ -549,6 +597,8 @@ items:
       rarity: Rare
       finish: Holo
       category: Pokemon
+    subjects:
+      - venusaur
     editions:
       unlimited: 0aa0a702-478b-4671-80ef-a0c0e81ca73b
     variant:
@@ -565,6 +615,8 @@ items:
       rarity: Rare
       finish: Holo
       category: Pokemon
+    subjects:
+      - charizard
     editions:
       unlimited: d0e2df11-8449-4cb4-a15b-eab5eff2a3ff
     variant:
@@ -581,6 +633,8 @@ items:
       rarity: Rare
       finish: Holo
       category: Pokemon
+    subjects:
+      - blastoise
     editions:
       unlimited: 518002da-3938-475c-9a43-279512809771
     variant:
@@ -605,6 +659,8 @@ items:
     name: Brock's Onix
     details:
       category: Pokemon
+    subjects:
+      - onix
     index: '037'
     editions:
       unlimited: 8e8f1390-d79a-4ae2-a905-8d37780c542e
@@ -617,6 +673,8 @@ items:
     name: Misty's Staryu
     details:
       category: Pokemon
+    subjects:
+      - staryu
     index: '038'
     editions:
       unlimited: f122e46d-cfaa-4ced-99d5-c6b285f5ff2c
@@ -629,6 +687,8 @@ items:
     name: Jynx
     details:
       category: Pokemon
+    subjects:
+      - jynx
     index: '039'
     editions:
       unlimited: 495fb53d-df70-4058-a47e-62785e57c2b4
@@ -641,6 +701,8 @@ items:
     name: Cubone
     details:
       category: Pokemon
+    subjects:
+      - cubone
     index: '040'
     editions:
       unlimited: 419a1694-14b2-4dae-b0ed-0cebc4f594f2
@@ -653,6 +715,8 @@ items:
     name: Farfetch'd
     details:
       category: Pokemon
+    subjects:
+      - farfetchd
     index: '041'
     editions:
       unlimited: 07efa4ae-dd00-4ab2-9504-2f18144ab24a
@@ -663,6 +727,8 @@ items:
     remark: promo-generic
   mewtwo-strikes-back:
     name: Mewtwo Strikes Back
+    subjects:
+      - mewtwo
     index: '042'
     editions:
       unlimited: ee125eaf-d362-4f83-b085-baa5be041106
@@ -698,8 +764,12 @@ items:
     details:
       finish: Holo
       category: Pokemon
+    subjects:
+      - kangaskhan
   pikachus-summer-vacation:
     name: Pikachu's Summer Vacation
+    subjects:
+      - pikachu
     index: '045'
     editions:
       unlimited: 780fa0a5-3f9d-4d3c-abd6-d1ff13f1701b
@@ -758,6 +828,8 @@ items:
     name: Lt. Surge's Electabuzz
     details:
       category: Pokemon
+    subjects:
+      - electabuzz
     index: '049'
     editions:
       unlimited: 30d06b6d-010a-4966-bb71-d3182bb82912
@@ -770,6 +842,8 @@ items:
     name: Erika's Dratini
     details:
       category: Pokemon
+    subjects:
+      - dratini
     index: '050'
     editions:
       unlimited: da0c9ebd-842c-4b86-83d9-91bc05d162cf
@@ -793,6 +867,8 @@ items:
     name: Flying Pikachu
     details:
       category: Pokemon
+    subjects:
+      - pikachu
     index: '052'
     editions:
       unlimited: 730a4516-9d02-42d4-bc72-87ad08764cc4
@@ -806,6 +882,8 @@ items:
     name: Dragonite
     details:
       category: Pokemon
+    subjects:
+      - dragonite
     index: '053'
     editions:
       unlimited: af027e5c-5883-4344-909e-c7c53c3de0f6
@@ -829,10 +907,14 @@ items:
     details:
       finish: Holo
       category: Pokemon
+    subjects:
+      - pikachu
   diglett:
     name: Diglett
     details:
       category: Pokemon
+    subjects:
+      - diglett
     index: '055'
     editions:
       unlimited: fb3b3249-f744-4ce1-bd86-a20cfac0984f
@@ -845,6 +927,8 @@ items:
     name: Dugtrio
     details:
       category: Pokemon
+    subjects:
+      - dugtrio
     index: '056'
     editions:
       unlimited: b4a4502e-94d4-45dc-b429-5abda4df96f8
@@ -857,6 +941,8 @@ items:
     name: Erika's Bulbasaur
     details:
       category: Pokemon
+    subjects:
+      - bulbasaur
     index: '057'
     editions:
       unlimited: 334b23c6-bd87-4de7-a1bc-0b6ce3f99c10
@@ -869,6 +955,8 @@ items:
     name: Misty's Tentacool
     details:
       category: Pokemon
+    subjects:
+      - tentacool
     index: '058'
     editions:
       unlimited: fc15c850-cbd6-42fe-88d8-c69b79392299
@@ -881,6 +969,8 @@ items:
     name: Lt. Surge's Jolteon
     details:
       category: Pokemon
+    subjects:
+      - jolteon
     index: '059'
     editions:
       unlimited: f0e86adf-b658-4f00-a2c4-c4a0262f7655
@@ -893,6 +983,8 @@ items:
     name: Brock's Mankey
     details:
       category: Pokemon
+    subjects:
+      - mankey
     index: '060'
     editions:
       unlimited: b7b9bd31-a806-4d08-8536-6c783a57a34c
@@ -916,6 +1008,8 @@ items:
     details:
       finish: Holo
       category: Pokemon
+    subjects:
+      - dragonite
   tropical-present:
     name: Tropical Present
     index: '062'
@@ -931,6 +1025,8 @@ items:
     name: Magikarp
     details:
       category: Pokemon
+    subjects:
+      - magikarp
     index: '063'
     editions:
       unlimited: 5af70aed-4550-4217-88f0-b959511448a4
@@ -943,6 +1039,8 @@ items:
     name: Meowth
     details:
       category: Pokemon
+    subjects:
+      - meowth
     index: '064'
     editions:
       unlimited: 3bf83d96-bb68-469c-81f8-4f5ed1ba1902
@@ -966,10 +1064,14 @@ items:
     details:
       finish: Holo
       category: Pokemon
+    subjects:
+      - venusaur
   blaines-growlithe:
     name: Blaine's Growlithe
     details:
       category: Pokemon
+    subjects:
+      - growlithe
     index: '066'
     editions:
       unlimited: b98bdc66-4baa-4b28-855d-dc5bfdced31a
@@ -982,6 +1084,8 @@ items:
     name: Sabrina's Abra
     details:
       category: Pokemon
+    subjects:
+      - abra
     index: '067'
     editions:
       unlimited: 595a043f-6d2e-4372-b3f3-995f7a9a80aa
@@ -996,6 +1100,8 @@ items:
     details:
       rarity: Promo
       category: Pokemon
+    subjects:
+      - pikachu
     editions:
       unlimited: 6de4981e-e7d0-49b7-b336-3c2a8ed4081a
     variant:
@@ -1009,6 +1115,8 @@ items:
     details:
       rarity: Promo
       category: Pokemon
+    subjects:
+      - jigglypuff
     editions:
       unlimited: 55050ca0-48f3-4ada-b3af-37669afe73db
     variant:
@@ -1031,6 +1139,8 @@ items:
     details:
       finish: Holo
       category: Pokemon
+    subjects:
+      - omastar
   alakazam:
     name: Alakazam
     index: '071'
@@ -1046,6 +1156,8 @@ items:
     details:
       finish: Holo
       category: Pokemon
+    subjects:
+      - alakazam
   gengar:
     name: Gengar
     index: '072'
@@ -1061,6 +1173,8 @@ items:
     details:
       finish: Holo
       category: Pokemon
+    subjects:
+      - gengar
   golem:
     name: Golem
     index: '073'
@@ -1076,6 +1190,8 @@ items:
     details:
       finish: Holo
       category: Pokemon
+    subjects:
+      - golem
   machamp:
     name: Machamp
     index: '074'
@@ -1091,10 +1207,14 @@ items:
     details:
       finish: Holo
       category: Pokemon
+    subjects:
+      - machamp
   togepi:
     name: Togepi
     details:
       category: Pokemon
+    subjects:
+      - togepi
     index: '075'
     editions:
       unlimited: b85a96a5-2041-425c-b317-5571cb44ae48
@@ -1107,6 +1227,8 @@ items:
     name: Pikachu
     details:
       category: Pokemon
+    subjects:
+      - pikachu
     index: '076'
     editions:
       unlimited: f96222e6-cfae-45a4-b597-130ea1997f83
@@ -1119,6 +1241,8 @@ items:
     name: Mankey
     details:
       category: Pokemon
+    subjects:
+      - mankey
     index: '077'
     editions:
       unlimited: 45a3ea57-2109-4dc5-9d7a-31cc02f56181
@@ -1136,6 +1260,8 @@ items:
     name: Bulbasaur
     details:
       category: Pokemon
+    subjects:
+      - bulbasaur
     index: '078'
     editions:
       unlimited: b10ce2e4-4406-4040-8f68-f578ad09568a
@@ -1148,6 +1274,8 @@ items:
     name: Poliwag
     details:
       category: Pokemon
+    subjects:
+      - poliwag
     index: '079'
     editions:
       unlimited: 3c448dd6-cb93-48b3-a273-2ede6d5bf798
@@ -1160,6 +1288,8 @@ items:
     name: Magikarp
     details:
       category: Pokemon
+    subjects:
+      - magikarp
     index: '080'
     editions:
       unlimited: c4609474-b940-4b2d-a78b-1d389ffc1fe3
@@ -1172,6 +1302,8 @@ items:
     name: Gyarados
     details:
       category: Pokemon
+    subjects:
+      - gyarados
     index: '081'
     editions:
       unlimited: bf629115-162b-4158-8497-7930a021cff1
@@ -1184,6 +1316,8 @@ items:
     name: Pikachu
     details:
       category: Pokemon
+    subjects:
+      - pikachu
     index: '082'
     editions:
       unlimited: e10bc3fe-59c4-48fa-a383-df1f8207838a
@@ -1196,6 +1330,8 @@ items:
     name: Koffing
     details:
       category: Pokemon
+    subjects:
+      - koffing
     index: '083'
     editions:
       unlimited: dabab979-d9e6-4d83-8047-1f2198dd59f0
@@ -1208,6 +1344,8 @@ items:
     name: Charmander
     details:
       category: Pokemon
+    subjects:
+      - charmander
     index: '084'
     editions:
       unlimited: c0d22328-a03c-4a8d-abc9-93519d03731e
@@ -1220,6 +1358,8 @@ items:
     name: Squirtle
     details:
       category: Pokemon
+    subjects:
+      - squirtle
     index: '085'
     editions:
       unlimited: ad28b6c9-8651-4127-a339-ad2010a955d1
@@ -1232,6 +1372,8 @@ items:
     name: Articuno
     details:
       category: Pokemon
+    subjects:
+      - articuno
     index: '086'
     editions:
       unlimited: 9753b6c1-7f4e-4075-835f-9dc02fc55caa
@@ -1244,6 +1386,8 @@ items:
     name: Chansey
     details:
       category: Pokemon
+    subjects:
+      - chansey
     index: '087'
     editions:
       unlimited: d5c36eb8-c443-447d-aa12-84376684e585
@@ -1256,6 +1400,8 @@ items:
     name: Articuno
     details:
       category: Pokemon
+    subjects:
+      - articuno
     index: '088'
     editions:
       unlimited: c4c2f126-c7c6-4325-9d96-303aeb3edd64
@@ -1268,6 +1414,8 @@ items:
     name: Flying Pikachu
     details:
       category: Pokemon
+    subjects:
+      - pikachu
     index: '089'
     editions:
       unlimited: ab1cde7c-9aa8-4b35-8193-6253998ba376
@@ -1281,6 +1429,8 @@ items:
     name: Marill
     details:
       category: Pokemon
+    subjects:
+      - marill
     index: '090'
     editions:
       unlimited: be29f414-bbc1-44c8-b11f-73c4c2f1b5f9
@@ -1386,6 +1536,8 @@ items:
       finish: Holo
   ancient-mew:
     name: Ancient Mew
+    subjects:
+      - mew
     index: '098'
     variants:
       cosmos-holo:
@@ -1434,6 +1586,8 @@ items:
     name: Giovanni's Nidoking
     details:
       category: Pokemon
+    subjects:
+      - nidoking
     index: '100'
     editions:
       unlimited: a5f08025-be11-4d77-96af-d1ce7e7e3086
@@ -1469,6 +1623,8 @@ items:
     name: Zapdos
     details:
       category: Pokemon
+    subjects:
+      - zapdos
     index: '103'
     editions:
       unlimited: 15afddce-4a1b-4a27-b290-6f9bab7c160d
@@ -1481,6 +1637,8 @@ items:
     name: Moltres
     details:
       category: Pokemon
+    subjects:
+      - moltres
     index: '104'
     editions:
       unlimited: dc339aa9-8c8e-4dfe-ad55-6168fc7e3ec8
@@ -1495,6 +1653,8 @@ items:
     details:
       rarity: Rare
       category: Pokemon
+    subjects:
+      - zapdos
     editions:
       unlimited: 4d6d558d-7349-4dae-a39b-a346332a6146
     variant:
@@ -1508,6 +1668,8 @@ items:
     details:
       rarity: Rare
       category: Pokemon
+    subjects:
+      - moltres
     editions:
       unlimited: 20e3ada1-a949-4ce2-8419-ed4bae0c3349
     variant:
@@ -1519,6 +1681,8 @@ items:
     name: ナッシー[Exeggutor]
     details:
       category: Pokemon
+    subjects:
+      - exeggutor
     index: '107'
     variants:
       glossy:
@@ -1557,6 +1721,8 @@ items:
     name: Hama-chan's Slowking
     details:
       category: Pokemon
+    subjects:
+      - slowking
     index: '109'
     editions:
       unlimited: a84b58cf-96c5-4077-8b8d-00e725b371b8
@@ -1580,6 +1746,8 @@ items:
     name: Psyduck
     details:
       category: Pokemon
+    subjects:
+      - psyduck
     index: '111'
     editions:
       unlimited: 02287abe-e209-4248-9265-985027b937b1
@@ -1592,6 +1760,8 @@ items:
     name: Team Rocket's Meowth
     details:
       category: Pokemon
+    subjects:
+      - meowth
     index: '112'
     editions:
       unlimited: 689ee675-5b9b-43be-aabd-62583be1a122
@@ -1619,6 +1789,8 @@ items:
     name: Murkrow
     details:
       category: Pokemon
+    subjects:
+      - murkrow
     index: '114'
     editions:
       unlimited: df2f9935-7d81-4539-a1d2-208746033f46
@@ -1643,6 +1815,8 @@ items:
     name: Wooper
     details:
       category: Pokemon
+    subjects:
+      - wooper
     index: '116'
     editions:
       unlimited: 59076011-cbe8-4570-89ad-08f9e50be7ee
@@ -1692,6 +1866,8 @@ items:
     name: Cleffa
     details:
       category: Pokemon
+    subjects:
+      - cleffa
     index: '120'
     editions:
       unlimited: 2e64248c-258a-4076-b92a-9db6d4a1f98d
@@ -1704,6 +1880,8 @@ items:
     name: Jynx
     details:
       category: Pokemon
+    subjects:
+      - jynx
     index: '121'
     editions:
       unlimited: 71ed3901-eeeb-46a1-bbfc-f62e999f1495
@@ -1727,12 +1905,16 @@ items:
     details:
       finish: Holo
       category: Pokemon
+    subjects:
+      - steelix
   charizard-123:
     name: Charizard
     index: '123'
     details:
       rarity: Rare
       category: Pokemon
+    subjects:
+      - charizard
     editions:
       unlimited: 424f4580-13a1-496c-a1c4-59f9979e826b
     variant:
@@ -1755,6 +1937,8 @@ items:
     details:
       finish: Holo
       category: Pokemon
+    subjects:
+      - eevee
   porygon:
     name: Porygon
     index: '125'
@@ -1770,10 +1954,14 @@ items:
     details:
       finish: Holo
       category: Pokemon
+    subjects:
+      - porygon
   scizor:
     name: Scizor
     details:
       category: Pokemon
+    subjects:
+      - scizor
     index: '126'
     editions:
       unlimited: d69aa4f1-eea7-4c4e-98d9-4bb48760ca4e
@@ -2233,11 +2421,16 @@ items:
     details:
       finish: Holo
       category: Pokemon
+    subjects:
+      - mew
   zorua-and-celebi:
     name: Zorua and Celebi
     index: '201'
     details:
       rarity: Promo
+    subjects:
+      - zorua
+      - celebi
     editions:
       unlimited: e202218a-dfe5-425d-bb91-fc9db66a8bda
     variant:
