@@ -30,6 +30,39 @@ const TermsSchema = z
         message: 'terms must not repeat',
     });
 
+// Subjects: the creatures, people, characters or things an item depicts, such as the Pokémon on a
+// card or the player on a sports card. A collectible type declares its subjects in `_subjects.yaml`
+// beside its `_type.yaml`, keyed by a stable slug that never changes when a name does. An item
+// lists the keys of the subjects it depicts. A bare key is a featured subject; `role: cameo` marks
+// one that appears without being the focus, such as a Pokémon in another card's background. The
+// data validator asserts every key an item uses is declared.
+const SubjectKeySchema = z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/u, 'a subject key is a lowercase slug');
+
+export const SubjectSchema = z
+    .object({
+        // The subject's name in English, the language every region's item names are written in.
+        name: z.string().min(1),
+        // Facts about the subject that only its collectible type has, the way an item's `details`
+        // are, such as a Pokémon's `number`. Each type decides its own fields.
+        details: z.record(z.string(), z.unknown()).optional(),
+    })
+    .strict();
+
+// A _subjects.yaml file: each subject key mapped to its subject.
+export const SubjectsSchema = z.record(SubjectKeySchema, SubjectSchema);
+
+const ItemSubjectSchema = z.union([
+    SubjectKeySchema,
+    z.object({ key: SubjectKeySchema, role: z.enum(['featured', 'cameo']) }).strict(),
+]);
+
+const ItemSubjectsSchema = z
+    .array(ItemSubjectSchema)
+    .min(1)
+    .refine(subjects => new Set(subjects.map(subject => (typeof subject === 'string' ? subject : subject.key))).size === subjects.length, {
+        message: 'subjects must not repeat',
+    });
+
 // A Series Edition is a well-known variation of the collectible for a known "edition".
 // Editions tend to occur in sequence, and the default edition placeholder is "unlimited", or "Normal".
 const SeriesEditionSchema = z.object({
@@ -189,6 +222,8 @@ const VariantSchema = VariantDescriptor.extend({
     index: z.union([z.string(), z.number()]).optional(),
     links: z.record(z.string(), z.string()).optional(),
     remark: z.string().optional(), // A remark 'slug' defined by the collectible type.
+    // The subjects this variant depicts, in place of its item's. Most variants inherit them.
+    subjects: ItemSubjectsSchema.optional(),
     // Edge case to consider, an edition should not be named "products" or "additional".
     // For "short hand" an edition can be a name of the editionId to name.
     authenticators: z
@@ -257,6 +292,7 @@ const DiscreteItemSchema = z
         rarityScore: RarityScoreSchema.transform(val => val as RarityScore).optional(),
         variant: VariantDescriptor.optional(), // If this item should have a variant-label.
         remark: z.string().optional(), // A remark 'slug' defined by the collectible type.
+        subjects: ItemSubjectsSchema.optional(), // The subjects this item depicts, by key.
         variantOf: ReferenceOfSchema.optional(), // If this item is a variant of another item.
         variants: z.record(z.string(), VariantSchema).optional(), // Define additional variants.
         details: z.record(z.string(), z.unknown()).optional(),
@@ -348,3 +384,7 @@ export type AdditionalItem = z.infer<typeof AdditionalItemSchema>;
 export type AdditionalGroup = z.infer<typeof AdditionalGroupSchema>;
 export type ReferenceOf = z.infer<typeof ReferenceOfSchema>;
 export type SingleOrPerEdition = z.infer<typeof SingleOrPerEdition>;
+export type Subject = z.infer<typeof SubjectSchema>;
+// A _subjects.yaml file for a collectible type.
+export type Subjects = z.infer<typeof SubjectsSchema>;
+export type ItemSubject = z.infer<typeof ItemSubjectSchema>;

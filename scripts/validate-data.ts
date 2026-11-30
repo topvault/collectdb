@@ -5,13 +5,13 @@ import process from 'node:process';
 import { ZodError, type ZodTypeAny } from 'zod';
 import { parseDocument } from 'yaml';
 
-import { CollectibleTypeSchema, RegionSchema, SeriesSchema } from '../schema/Schema.js';
+import { CollectibleTypeSchema, RegionSchema, SeriesSchema, SubjectsSchema } from '../schema/Schema.js';
 import { CheckCache } from './lib/check-cache.js';
 import { getSeriesIdFromFilePath } from './lib/series-path.js';
 
 type ValidationTarget = {
     filePath: string;
-    kind: 'collectible-type' | 'region' | 'series-items';
+    kind: 'collectible-type' | 'subjects' | 'region' | 'series-items';
     schema?: ZodTypeAny;
     isOrphan: boolean;
 };
@@ -31,6 +31,7 @@ type ValidationResult = {
     warnings: ValidationWarning[];
     seriesSemanticData?: SeriesSemanticData;
     declaredRemarks?: DeclaredRemarks;
+    declaredSubjects?: DeclaredSubjects;
 };
 
 type RemarkUsage = {
@@ -44,6 +45,18 @@ type DeclaredRemarks = {
     slugs: Set<string>;
     // The declared names of each details field, or null when the type declares none.
     details: Record<DetailField, Set<string> | null>;
+};
+
+// The subject keys a collectible type declares in its `_subjects.yaml`.
+type DeclaredSubjects = {
+    typeDir: string;
+    keys: Set<string>;
+};
+
+type SubjectUsage = {
+    key: string;
+    filePath: string;
+    location: string;
 };
 
 // A details field whose values a collectible type may declare in its `_type.yaml`.
@@ -86,6 +99,7 @@ type SeriesSemanticData = {
     references: CollectedReference[];
     remarks: RemarkUsage[];
     details: DetailUsage[];
+    subjects: SubjectUsage[];
 };
 
 type ValidationCollection = {
@@ -284,6 +298,16 @@ async function collectCollectibleTypeValidation(directoryPath: string): Promise<
         });
     }
 
+    const subjectsFileName = findYamlFileName(entries, '_subjects');
+    if (subjectsFileName) {
+        targets.push({
+            filePath: path.join(directoryPath, subjectsFileName),
+            kind: 'subjects',
+            schema: SubjectsSchema,
+            isOrphan: false,
+        });
+    }
+
     const regionNames = await getRegionDirectoryNames(entries, directoryPath);
     for (const regionName of regionNames) {
         targets.push(...(await collectRegionValidationTargets(path.join(directoryPath, regionName))));
@@ -477,11 +501,14 @@ function collectItemSemanticData(
     references: CollectedReference[],
     remarks: RemarkUsage[],
     details: DetailUsage[],
+    subjects: SubjectUsage[],
     group?: string
 ): void {
     if (!isRecord(itemValue)) {
         return;
     }
+
+    collectSubjectUsages(filePath, itemPath, itemValue, subjects);
 
     if (typeof itemValue.remark === 'string') {
         remarks.push({ slug: itemValue.remark, filePath, location: `${itemPath}.remark` });
@@ -495,6 +522,7 @@ function collectItemSemanticData(
             }
             if (isRecord(variantValue)) {
                 collectDetailUsages(filePath, `${itemPath}.variants.${variantKey}`, variantValue, details);
+                collectSubjectUsages(filePath, `${itemPath}.variants.${variantKey}`, variantValue, subjects);
             }
         }
     }
@@ -566,9 +594,22 @@ function collectDetailUsages(filePath: string, valuePath: string, value: Record<
     }
 }
 
+function collectSubjectUsages(filePath: string, valuePath: string, value: Record<string, unknown>, subjects: SubjectUsage[]): void {
+    if (!Array.isArray(value.subjects)) {
+        return;
+    }
+
+    value.subjects.forEach((subject: unknown, index) => {
+        const key = typeof subject === 'string' ? subject : isRecord(subject) ? subject.key : undefined;
+        if (typeof key === 'string') {
+            subjects.push({ key, filePath, location: `${valuePath}.subjects.${index}` });
+        }
+    });
+}
+
 function collectSeriesSemanticData(filePath: string, parsed: unknown): SeriesSemanticData {
     if (!isRecord(parsed)) {
-        return { itemIds: [], references: [], remarks: [], details: [] };
+        return { itemIds: [], references: [], remarks: [], details: [], subjects: [] };
     }
 
     const { generation, series } = getSeriesKeysFromFilePath(filePath);
@@ -576,6 +617,7 @@ function collectSeriesSemanticData(filePath: string, parsed: unknown): SeriesSem
     const references: CollectedReference[] = [];
     const remarks: RemarkUsage[] = [];
     const details: DetailUsage[] = [];
+    const subjects: SubjectUsage[] = [];
 
     if (isRecord(parsed.editions)) {
         for (const [editionKey, edition] of Object.entries(parsed.editions)) {
@@ -606,7 +648,8 @@ function collectSeriesSemanticData(filePath: string, parsed: unknown): SeriesSem
                 itemIds,
                 references,
                 remarks,
-                details
+                details,
+                subjects
             );
         }
     }
@@ -629,13 +672,14 @@ function collectSeriesSemanticData(filePath: string, parsed: unknown): SeriesSem
                     references,
                     remarks,
                     details,
+                    subjects,
                     groupKey
                 );
             }
         }
     }
 
-    return { itemIds, references, remarks, details };
+    return { itemIds, references, remarks, details, subjects };
 }
 
 function formatIndexedItemId(definition: IndexedItemId): string {
@@ -803,6 +847,39 @@ function collectUndefinedRemarkFailures(declaredRemarks: DeclaredRemarks[], usag
     return failures;
 }
 
+// Asserts that every subject an item or variant lists is declared in the owning collectible type's
+// `_subjects.yaml`. A usage is matched to the longest validated type directory that contains it, and
+// skipped when there is none (a partial subtree validated without its `_type.yaml`).
+function collectUndeclaredSubjectFailures(
+    declaredRemarks: DeclaredRemarks[],
+    declaredSubjects: DeclaredSubjects[],
+    usages: SubjectUsage[]
+): ValidationFailure[] {
+    const typeDirsByLength = declaredRemarks.map(declared => declared.typeDir).sort((left, right) => right.length - left.length);
+    const subjectsByTypeDir = new Map(declaredSubjects.map(declared => [declared.typeDir, declared.keys]));
+    const failures: ValidationFailure[] = [];
+
+    for (const usage of usages) {
+        const typeDir = typeDirsByLength.find(dir => usage.filePath.startsWith(dir + path.sep));
+        if (!typeDir) {
+            continue;
+        }
+
+        const keys = subjectsByTypeDir.get(typeDir);
+        if (!keys?.has(usage.key)) {
+            const typeLabel = path.relative(process.cwd(), typeDir) || typeDir;
+            failures.push({
+                filePath: usage.filePath,
+                message: keys
+                    ? `${usage.location}: subject '${usage.key}' is not declared in ${typeLabel}/_subjects.yaml.`
+                    : `${usage.location}: subject '${usage.key}' is used, but ${typeLabel} has no _subjects.yaml.`,
+            });
+        }
+    }
+
+    return failures;
+}
+
 async function collectCollectibleTypeRegionIssues(filePath: string, parsed: unknown): Promise<string[]> {
     if (!isRecord(parsed) || !Array.isArray(parsed.regions)) {
         return [];
@@ -873,6 +950,8 @@ async function validateFile(target: ValidationTarget, source: string): Promise<V
     const result = target.schema.safeParse(parsed);
     const seriesSemanticData = target.kind === 'series-items' ? collectSeriesSemanticData(target.filePath, parsed) : undefined;
     const declaredRemarks = target.kind === 'collectible-type' ? collectDeclaredRemarks(target.filePath, parsed) : undefined;
+    const declaredSubjects =
+        target.kind === 'subjects' && isRecord(parsed) ? { typeDir: path.dirname(target.filePath), keys: new Set(Object.keys(parsed)) } : undefined;
 
     if (result.success) {
         const semanticFailures = [
@@ -887,6 +966,7 @@ async function validateFile(target: ValidationTarget, source: string): Promise<V
         const extras = {
             ...(seriesSemanticData ? { seriesSemanticData } : {}),
             ...(declaredRemarks ? { declaredRemarks } : {}),
+            ...(declaredSubjects ? { declaredSubjects } : {}),
         };
 
         return { failures: semanticFailures, warnings: [], ...extras };
@@ -914,6 +994,7 @@ type CachedValidation = {
         references: Omit<CollectedReference, 'filePath'>[];
         remarks: [string, string][];
         details: [DetailField, string, string][];
+        subjects: [string, string][];
     };
 };
 
@@ -949,6 +1030,7 @@ function toCached(target: ValidationTarget, result: ValidationResult): CachedVal
                       references: semantic.references.map(({ filePath: _filePath, ...reference }) => reference),
                       remarks: semantic.remarks.map(({ slug, location }) => [slug, location]),
                       details: semantic.details.map(({ field, value, location }) => [field, value, location]),
+                      subjects: semantic.subjects.map(({ key, location }) => [key, location]),
                   },
               }
             : {}),
@@ -981,6 +1063,7 @@ function fromCached(target: ValidationTarget, cached: CachedValidation): Validat
             references: cached.semantic.references.map(reference => ({ ...reference, filePath })),
             remarks: cached.semantic.remarks.map(([slug, location]) => ({ slug, filePath, location })),
             details: cached.semantic.details.map(([field, value, location]) => ({ field, value, filePath, location })),
+            subjects: cached.semantic.subjects.map(([key, location]) => ({ key, filePath, location })),
         };
     }
 
@@ -988,10 +1071,11 @@ function fromCached(target: ValidationTarget, cached: CachedValidation): Validat
 }
 
 // A collectible type's `_type.yaml` is checked against the region directories beside it, so it is
-// always validated afresh; there are only a few.
+// always validated afresh, as is its `_subjects.yaml`, whose keys the series files are checked
+// against; there are only a few of each.
 async function validateFileWithCache(target: ValidationTarget): Promise<ValidationResult> {
     const source = await readFile(target.filePath, 'utf8');
-    if (target.kind === 'collectible-type') {
+    if (target.kind === 'collectible-type' || target.kind === 'subjects') {
         return validateFile(target, source);
     }
 
@@ -1034,6 +1118,7 @@ async function main(): Promise<void> {
     const warnings: ValidationWarning[] = [];
     const seriesEntries: SeriesSemanticData[] = [];
     const declaredRemarks: DeclaredRemarks[] = [];
+    const declaredSubjects: DeclaredSubjects[] = [];
 
     for (const target of targets) {
         const result = await validateFileWithCache(target);
@@ -1047,6 +1132,10 @@ async function main(): Promise<void> {
         if (result.declaredRemarks) {
             declaredRemarks.push(result.declaredRemarks);
         }
+
+        if (result.declaredSubjects) {
+            declaredSubjects.push(result.declaredSubjects);
+        }
     }
 
     cache.save();
@@ -1054,6 +1143,7 @@ async function main(): Promise<void> {
     failures.push(...collectGlobalSeriesSemanticFailures(seriesEntries));
     failures.push(...collectUndefinedRemarkFailures(declaredRemarks, seriesEntries.flatMap(entry => entry.remarks)));
     failures.push(...collectUndeclaredDetailFailures(declaredRemarks, seriesEntries.flatMap(entry => entry.details)));
+    failures.push(...collectUndeclaredSubjectFailures(declaredRemarks, declaredSubjects, seriesEntries.flatMap(entry => entry.subjects)));
 
     if (warnings.length > 0) {
         printGroupedMessages(warnings, message => console.warn(message));
