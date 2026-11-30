@@ -269,6 +269,7 @@ charizard:
 
 `name` is the subject's name in English, the language every region's item names are written in.
 `details` is optional and open-ended, like an item's `details`: each collectible type decides its own fields, such as a Pokémon's `number`.
+`aliases` is optional: other names a source gives the subject, such as a form or a misspelling (`frieza` has `Golden Frieza`). Tools that fill subjects read an alias as its subject, and validation fails when a name or alias belongs to two subjects.
 
 An item lists the keys of the subjects it depicts. A bare key is a featured subject, and `role: cameo` marks one that appears without being the focus:
 
@@ -286,7 +287,8 @@ Subjects are optional, since many items, such as Trainer cards and sealed produc
 Validation fails when an item lists a key its type does not declare, or the same subject twice.
 
 The Pokémon subjects are every species, keyed by PokeAPI's species slug (`mr-mime`, `nidoran-f`), with the National Pokédex number in `details.number`.
-TopVault's toolbox keeps the list current and fills subjects from card names, and it never changes an item that already lists subjects, so subjects written by hand stay as they are.
+The Dragon Ball subjects are characters, keyed by a slug of their name, with no details, one subject per character whatever its age or form.
+TopVault's toolbox keeps both lists current and fills subjects, from card names for Pokémon and from TCGplayer's catalog for Dragon Ball. It never changes an item that already lists subjects, so subjects written by hand stay as they are.
 
 ### Rarities and Finishes
 

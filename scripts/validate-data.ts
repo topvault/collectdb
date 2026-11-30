@@ -847,6 +847,31 @@ function collectUndefinedRemarkFailures(declaredRemarks: DeclaredRemarks[], usag
     return failures;
 }
 
+// A name or alias names one subject only, ignoring case, or tools could not tell which it means.
+function collectSharedSubjectNames(parsed: unknown): string[] {
+    if (!isRecord(parsed)) {
+        return [];
+    }
+
+    const owners = new Map<string, string[]>();
+    for (const [key, subject] of Object.entries(parsed)) {
+        if (!isRecord(subject)) {
+            continue;
+        }
+        const names = [subject.name, ...(Array.isArray(subject.aliases) ? subject.aliases : [])];
+        for (const name of names) {
+            if (typeof name === 'string') {
+                const normalized = name.toLowerCase();
+                owners.set(normalized, [...(owners.get(normalized) ?? []), key]);
+            }
+        }
+    }
+
+    return [...owners]
+        .filter(([, keys]) => keys.length > 1)
+        .map(([name, keys]) => `'${name}' names more than one subject: ${keys.join(', ')}.`);
+}
+
 // Asserts that every subject an item or variant lists is declared in the owning collectible type's
 // `_subjects.yaml`. A usage is matched to the longest validated type directory that contains it, and
 // skipped when there is none (a partial subtree validated without its `_type.yaml`).
@@ -958,6 +983,7 @@ async function validateFile(target: ValidationTarget, source: string): Promise<V
             ...(target.kind === 'collectible-type' ? await collectCollectibleTypeRegionIssues(target.filePath, parsed) : []),
             ...(target.kind === 'series-items' ? collectInvalidItemIntegrationEditionKeys(parsed) : []),
             ...(target.kind === 'series-items' ? collectInvalidItemLinkEditionKeys(parsed) : []),
+            ...(target.kind === 'subjects' ? collectSharedSubjectNames(parsed) : []),
         ].map(message => ({
             filePath: target.filePath,
             message,
