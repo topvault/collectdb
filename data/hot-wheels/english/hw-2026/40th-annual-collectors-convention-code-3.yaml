@@ -1,7 +1,12 @@
 name: Hot Wheels 40th Annual Collectors Convention - Code 3
+description: Code 3 vehicles tied to the 40th Annual Hot Wheels Collectors
+  Convention, which was held in Los Angeles, California from October 7 to 11,
+  2026. The release has about five vehicles.
 releaseDate: 2026-01-01
 editions:
   unlimited: Normal
+links:
+  Hot Wheels Wiki: https://hotwheels.fandom.com/wiki/40th_Annual_Hot_Wheels_Collectors_Convention
 items:
   69-camaro:
     name: "'69 Camaro"
@@ -175,5 +180,23 @@ items:
         integrations:
           hwcn: e1166f6e-287d-4e36-9cd6-b8fefa2cc401
         remark: promo-generic
+  volkswagen-t1-drag-bus:
+    name: Volkswagen T1 Drag Bus
+    editions:
+      unlimited: a64ec201-6002-479a-a730-9ff885191448
+    index: '5'
+    integrations:
+      hwcn: c1a8d367-82d3-4018-b2ed-5b3ba4ce64d5
+    variantOf:
+      id: b588a51f-2d8e-4b65-b934-108e308b08e2
+      item: volkswagen-t1-drag-bus-r3784
+      edition: unlimited
+      generation: hw-2010
+      series: phil-s-garage
+    variant:
+      name: 'T1: Red - 40th Convention, Staff'
+    remark: promo-generic
+    details:
+      castingName: Volkswagen T1 Drag Bus
 integrations:
   hwcn: '2351'

@@ -1,7 +1,11 @@
 name: Hot Wheels RLC Cars
+description: Vehicles sold on HotWheelsCollectors.com during the 2026 RLC
+  membership year. The 2026 lineup has about 28 vehicles.
 releaseDate: 2026-01-01
 editions:
   unlimited: Normal
+links:
+  Hot Wheels Wiki: https://hotwheels.fandom.com/wiki/2026_HWC/RLC_Releases
 items:
   1948-chevy-fleetline-jjy66:
     name: 1948 Chevy Fleetline
@@ -351,6 +355,24 @@ items:
     details:
       castingName: Formula 1
       toolNumber: JNR58
+  formula-1-jtv49:
+    name: Formula 1
+    editions:
+      unlimited: 867b73ab-d3d6-4f90-9c42-f9cc1c648924
+    index: '28'
+    integrations:
+      hwcn: be39e929-9f4d-42e2-ae60-2468e764bd07
+    variantOf:
+      id: cd888689-5475-48bb-beb1-7f3f7765c5d6
+      item: formula-1-jgn95
+      edition: unlimited
+      generation: hw-2025
+      series: rlc-cars
+    variant:
+      name: 'C1: Black - Disney x Formula 1'
+    details:
+      castingName: Formula 1
+      toolNumber: JTV49
   nissan-silvia-s15-jnn04:
     name: Nissan Silvia S15
     editions:
