@@ -1577,8 +1577,20 @@ items:
     variants:
       incorrect-rarity:
         name: Incorrect Rarity
-        description: The rarity is incorrectly printed as Uncommon.
+        edition: unlimited
+        description: >-
+          The rarity is printed as Uncommon (a diamond) instead of Common (a
+          circle). CGC labels it "Error Rarity".
+        remark: error-design
         id: 94103666-b554-47bb-b2c8-7b043ac1c8af
+      incorrect-rarity-reverse-holo:
+        name: Incorrect Rarity
+        edition: reverse-holo
+        description: >-
+          The rarity is printed as Uncommon (a diamond) instead of Common (a
+          circle). CGC labels it "Error Rarity".
+        remark: error-design
+        id: 67c3d882-9930-4f6b-aad2-53acb9075817
       alt-code-1:
         name: Serial FTQ-CSZ-60P
         description: Alternate serial code for this card.
