@@ -181,6 +181,40 @@ const VariantDescriptor = z.object({
     edition: z.string().optional(), // If the variant is limited to a specific edition.
 });
 
+// The names of an item's images, each a webp file in its asset folder ("front" is always checked).
+// Names starting with "guide" belong to variant identification guides, listed by the folder's
+// guide.yaml (GuideFileSchema), and never show among a card's photos.
+const PhotosSchema = z.array(
+    z.string().refine(name => !name.startsWith('guide'), { message: 'photo names starting with "guide" are for variant guides' })
+);
+
+// A variant's guide.yaml in collectdb-assets, beside its photos: the guide images in that folder
+// and where each was cut. See topvault's docs/VARIANT_ID_GUIDE_PLAN.md. Unknown keys pass, so a
+// reader built before a key was added still reads the file.
+export const GuideNameSchema = z.string().regex(/^guide(-[a-z0-9]+)*$/u);
+
+export const GuideSchema = z
+    .object({
+        // Where the window was cut: its centre x and y and its width, as fractions of the card's
+        // width (x and the width) and height (y).
+        crop: z.tuple([z.number(), z.number(), z.number()]),
+        // Which photos it was cut from: census, teddy or catalog.
+        source: z.string().optional(),
+        // A short caption, for guides after the first. The first one's text is the variant's description.
+        label: z.string().optional(),
+    })
+    .passthrough();
+
+export const GuideFileSchema = z
+    .object({
+        // By image name, in the order they show; `guide` is required and shows first.
+        guides: z
+            .record(GuideNameSchema, GuideSchema)
+            .refine(guides => 'guide' in guides, { message: 'guide.yaml must list a guide named "guide"' }),
+        made: z.union([z.string(), z.date()]).optional(),
+    })
+    .passthrough();
+
 const ScalarIntegrationsSchema = z
     .object({
         // General multi-collection-type databases.
@@ -234,7 +268,7 @@ const VariantSchema = VariantDescriptor.extend({
         .unknown()
         .transform(val => val as ItemAuthenticators)
         .optional(), // ItemAuthenticatorsType
-    photos: z.array(z.string()).optional(), // Names of the images, expect a corresponding webp file ("front" is always checked).
+    photos: PhotosSchema.optional(),
     integrations: ScalarIntegrationsSchema.optional(),
     details: z.record(z.string(), z.unknown()).optional(),
     // This overrides the rarity score for the variant.
@@ -288,7 +322,7 @@ const DiscreteItemSchema = z
             .unknown()
             .transform(val => val as ItemAuthenticators)
             .optional(), // ItemAuthenticators type
-        photos: z.array(z.string()).optional(), // Names of the images, expect a corresponding webp file ("front" is always checked).
+        photos: PhotosSchema.optional(),
         // Allow integrations to be set per-edition.
         integrations: SingleOrPerEditionIntegrationsSchema.optional(),
         // If not provided then the details:rarity static value is used.
@@ -391,4 +425,6 @@ export type SingleOrPerEdition = z.infer<typeof SingleOrPerEdition>;
 export type Subject = z.infer<typeof SubjectSchema>;
 // A _subjects.yaml file for a collectible type.
 export type Subjects = z.infer<typeof SubjectsSchema>;
+export type GuideFile = z.infer<typeof GuideFileSchema>;
+export type Guide = z.infer<typeof GuideSchema>;
 export type ItemSubject = z.infer<typeof ItemSubjectSchema>;
