@@ -1,6 +1,5 @@
 name: Hot Wheels RLC Cars
-description: Vehicles sold on HotWheelsCollectors.com during the 2026 RLC
-  membership year. The 2026 lineup has about 28 vehicles.
+description: Vehicles sold on HotWheelsCollectors.com during the 2026 RLC membership year. The 2026 lineup has about 28 vehicles.
 releaseDate: 2026-01-01
 editions:
   unlimited: Normal
@@ -319,6 +318,23 @@ items:
         name: 'AH2: Chrome - RLC, Chase'
         integrations:
           hwcn: adb55cd3-29f7-48a1-a1e6-a6a919947d22
+  ferrari-312-p-retool:
+    name: Ferrari 312 P (Retool)
+    editions:
+      unlimited: 86a8f481-a403-4eff-9c04-7a797af10dbe
+    index: '29'
+    integrations:
+      hwcn: 2e7bcdbf-d225-47bc-ac09-b4696ef1345e
+    variantOf:
+      id: 890560fd-c596-47d3-b6fa-f3d69a852b89
+      item: ferrari-312-p-retool-jdk37
+      edition: unlimited
+      generation: hw-2025
+      series: other
+    variant:
+      name: 'B1: Red'
+    details:
+      castingName: Ferrari 312 P (Retool)
   ferrari-f40-jjy72:
     name: Ferrari F40
     editions:
