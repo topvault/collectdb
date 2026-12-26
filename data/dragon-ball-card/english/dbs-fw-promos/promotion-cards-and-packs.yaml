@@ -416,6 +416,12 @@ items:
       - gogeta
     index: FB06-097
     remark: promo-generic
+    variants:
+      standard:
+        name: Standard, Non-Foil
+        integrations:
+          tcgPlayer: '733614'
+        id: 21731c49-da20-4113-b5cb-7afb3213100e
   chi-chi-childhood-fb06-103:
     name: 'Chi-Chi : Childhood'
     variant:
@@ -1494,3 +1500,36 @@ items:
       - goku-black
     index: FP-105
     remark: promo-generic
+  vegeta-fp-094:
+    name: Vegeta
+    remark: promo-generic
+    editions:
+      unlimited: e103646d-d849-4665-970e-fd0e8ebc4fb9
+    integrations:
+      tcgPlayer: '739353'
+    details:
+      rarity: Promo
+      finish: Foil
+    subjects:
+      - vegeta
+    index: FP-094
+  son-goku-vegeta-fp-113:
+    name: Son Goku/Vegeta
+    remark: promo-generic
+    editions:
+      unlimited: e6e75af6-db1b-42ac-81dc-f8df4b30b73c
+    integrations:
+      tcgPlayer: '739050'
+    details:
+      rarity: Promo
+      finish: Foil
+    subjects:
+      - son-goku
+      - vegeta
+    index: FP-113
+    variants:
+      release-event-winner:
+        name: Release Event Winner
+        integrations:
+          tcgPlayer: '739051'
+        id: 4dea3285-d515-48ba-962d-b7f5f980a524
