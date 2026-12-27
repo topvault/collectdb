@@ -159,6 +159,13 @@ export const CollectibleTypeSchema = z
         description: z.string().optional(),
         regions: z.array(z.string()).min(1),
 
+        // The one region of `regions`, if any, that is global. A global region holds the items that
+        // belong to no one region, such as a set printed with one card per language. It cuts across
+        // the others: an application reads it alongside whatever regions are chosen, never offers
+        // it as a choice, and counts its items apart from regional totals. The type names it, so
+        // there can be at most one.
+        globalRegion: z.string().optional(),
+
         // The remarks this collectible type recognizes: each remark slug mapped to a
         // friendly name and description. The data validator asserts every remark used
         // by an item or variant in this type is declared here. See RemarkSchema below.

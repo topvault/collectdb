@@ -119,6 +119,8 @@ Each region or language directory defines its own metadata in `_region.yaml`.
 
 This file names the region and lists the generations it exposes. Each generation then enumerates the series files that belong to it.
 
+A collectible type may name one of its regions as `globalRegion` in `_type.yaml`. That region holds the items that belong to no one region, such as a box with one card per language. An application reads it alongside whatever regions are chosen and does not offer it as a choice.
+
 ```yaml
 name: English
 description: English-language releases.

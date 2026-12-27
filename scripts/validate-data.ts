@@ -927,6 +927,10 @@ async function collectCollectibleTypeRegionIssues(filePath: string, parsed: unkn
         failures.push(`regions: contains entries with no matching directory: ${unknownRegionNames.join(', ')}`);
     }
 
+    if (typeof parsed.globalRegion === 'string' && !declaredRegionNames.includes(parsed.globalRegion)) {
+        failures.push(`globalRegion: '${parsed.globalRegion}' is not one of the regions`);
+    }
+
     return failures;
 }
 
