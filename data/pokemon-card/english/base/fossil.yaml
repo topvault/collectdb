@@ -199,11 +199,14 @@ items:
         name: 1st Edition Cigar Error
         edition: 1st-edition
         remark: error-print-obstruction
-        description: This card has a printing error.
+        description: >-
+          This card has a printing error. A yellow-orange smear runs down the
+          left side of the text box, from the "Gas Pokémon" line through the
+          Pokémon Power text.
         id: 90c59411-e043-4ae3-828b-4c2382cdc256
       stain-error:
         name: Stain Error
-        edition: 1st-edition
+        edition: unlimited
         description: >-
           Light blue blots run down the right edge of the artwork and spill over
           the art frame.
@@ -431,9 +434,21 @@ items:
       corrected:
         name: Corrected Evolution Box
         edition: unlimited
-        description: The Unlimited version corrected the evolution error late in the
-          print run.
+        description: >-
+          The Unlimited version corrected the evolution error late in the print
+          run. On a corrected copy the top left corner of the artwork is
+          holofoil like the rest. On an error copy a flat purple box sits
+          there.
         id: 383e2e50-1329-4a59-b2dd-2318e5721da3
+      slash-holo:
+        name: Slash & Holo
+        edition: unlimited
+        description: >-
+          Two dark streaks run down through the Fossil set symbol, starting at
+          the lower right corner of the art frame. Found on Unlimited copies
+          that have the evolution box error.
+        remark: error-print-obstruction
+        id: 647fb648-4509-4e11-b240-e0647ae862af
     details:
       illustrator: Mitsuhiro Arita
       rarity: Rare
@@ -1168,10 +1183,19 @@ items:
     variants:
       stamp-slash-error:
         name: Stamp Slash Error
+        edition: unlimited
         remark: error-print-obstruction
         description: The Fossil stamp ink is partially missing (appearing like it was
           slashed).
         id: 286bfaff-17f5-44ae-885e-39c19b04c67b
+      blob-error:
+        name: Blob Error
+        edition: unlimited
+        description: >-
+          A black blob with a pale ring around it sits on the dark line under
+          the artwork, above the word "Length".
+        remark: error-print-obstruction
+        id: 37bd2219-9109-4b59-b9b4-e24098716ac2
     details:
       illustrator: Mitsuhiro Arita
       rarity: Common
